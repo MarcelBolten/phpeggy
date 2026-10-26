@@ -41,6 +41,9 @@ jobs:
         env:
           ONLY_GENERATE_PARSERS: 'y'
 
+      - name: Audit
+        run: pnpm audit
+
   PHP:
 
     strategy:
