@@ -12,10 +12,6 @@ const syntaxErrorClass = require("./generate-php/syntax-error-class");
 const dataStorageClasses = require("./generate-php/data-storage-classes");
 const commonMethods = require("./generate-php/common-methods");
 
-// Classes with more parts than this keep using a RegExp, because a long
-// chain of charCodeAt comparisons is slower than the RegExp's lookup.
-const MAX_CHAR_CODE_CLASS_PARTS = 32;
-
 /* Generates parser PHP code. */
 module.exports = function(ast, options) {
   if (!ast.literals || !ast.classes || !ast.expectations || !ast.functions) {
@@ -40,21 +36,6 @@ module.exports = function(ast, options) {
   }
 
   function name(name) { return "peg_parse_" + name; }
-
-  /**
-   * @param {PEG.ast.GrammarCharacterClass} cls
-   * @returns {boolean}
-   */
-  function canUseCharCodeClass(cls) {
-    return !cls.ignoreCase
-      && !cls.unicode
-      && cls.value.length <= MAX_CHAR_CODE_CLASS_PARTS
-      && cls.value.every(part => (
-        Array.isArray(part)
-          ? part[0].length === 1 && part[1].length === 1
-          : typeof part === "string" && part.length === 1
-      ));
-  }
 
   /**
    * @param {PEG.ast.GrammarCharacterClass} cls
@@ -107,7 +88,7 @@ module.exports = function(ast, options) {
     );
 
     const classes = ast.classes.flatMap((c, i) => (
-      canUseCharCodeClass(c)
+      internalUtils.canUseCharCodeClass(c.value, c)
         ? []
         : [`private string $peg_c${i} = ${buildRegexp(c)};`]
     ));
@@ -538,7 +519,7 @@ module.exports = function(ast, options) {
             const cls = ast.classes[regNum];
             compileInputChunkCondition(
               inputChunk => {
-                if (canUseCharCodeClass(cls)) {
+                if (internalUtils.canUseCharCodeClass(cls.value, cls)) {
                   return buildCharCodeClassCondition(cls, inputChunk);
                 }
                 return `\\preg_match(${c(regNum)}, ${inputChunk})`;
