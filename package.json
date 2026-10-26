@@ -4,7 +4,7 @@
   "description": "PHP target for Peggy parser generator",
   "main": "src/phpeggy.js",
   "peerDependencies": {
-    "peggy": "^5.0.3"
+    "peggy": "^5.1.1"
   },
   "devDependencies": {
     "@peggyjs/eslint-config": "^6.0.16",
