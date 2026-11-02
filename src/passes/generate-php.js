@@ -885,7 +885,7 @@ module.exports = function(ast, options) {
   parts.pop();
 
   parts.push(
-    "};",
+    "}",
     ""
   );
 
