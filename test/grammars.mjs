@@ -277,7 +277,7 @@ grammarNames.forEach(grammarName => {
             jsonArg = '"' + jsonArg.replace(/"/g, '\\"') + '"';
           }
 
-          peggyCliArgs.push("--extra-options", `${jsonArg}`);
+          peggyCliArgs.push("--extra-options", jsonArg);
         }
 
         if (extraOptions["tests-only"]) {
