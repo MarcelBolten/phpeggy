@@ -737,12 +737,6 @@ module.exports = function(ast, options) {
   ].map(line => indent(8, line)));
 
   parts.push(...[
-    "$old_regex_encoding = (string) \\mb_regex_encoding();",
-    '\\mb_regex_encoding("UTF-8");',
-    "",
-  ].map(line => indent(8, line)));
-
-  parts.push(...[
     "if (method_exists($this, 'initialize')) {",
     "    $this->initialize();",
     "}",
@@ -778,11 +772,6 @@ module.exports = function(ast, options) {
       "",
     ].map(line => indent(8, line)));
   }
-
-  parts.push(...[
-    "\\mb_regex_encoding($old_regex_encoding);",
-    "",
-  ].map(line => indent(8, line)));
 
   parts.push(...[
     "if ($peg_result !== $this->peg_FAILED && $this->peg_currPos === $this->input_length) {",
