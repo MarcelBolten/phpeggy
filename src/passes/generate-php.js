@@ -248,12 +248,15 @@ module.exports = function(ast, options) {
           and avoid extracting the sub string twice.
       */
       function compileInputChunkCondition(
-        condFn, argCount, inputChunkLength
+        condFn,
+        argCount,
+        inputChunkLength
       ) {
         const baseLength = argCount + 3;
         let inputChunk = inputSubstr("$this->peg_currPos", inputChunkLength);
         let thenFn = null;
         if (bc[ip + baseLength] === op.ACCEPT_N
+            /* eslint-disable-next-line @stylistic/list-style -- Clarity */
             && bc[ip + baseLength + 1] === inputChunkLength
         ) {
           // Push the assignment to the next available variable.
@@ -649,9 +652,11 @@ module.exports = function(ast, options) {
 
   parts.push(...[
     ...options.cache
-      ? ["/** @var pegCacheItem[] */",
+      ? [
+          "/** @var pegCacheItem[] */",
           "public array $peg_cache = [];",
-          ""]
+          "",
+        ]
       : [],
 
     "private int $peg_currPos = 0;",

@@ -379,7 +379,9 @@ module.exports = function(ast) {
 
   function buildSemanticPredicate(node, negative, context) {
     const functionIndex = addFunctionConst(
-      true, Object.keys(context.env), node
+      true,
+      Object.keys(context.env),
+      node
     );
 
     return buildSequence(
@@ -492,11 +494,11 @@ module.exports = function(ast) {
       buildCondition(
         SOMETIMES_MATCH,
         checkCode,                // if (result.length < min) {
-        /* eslint-disable @stylistic/indent -- Clarity */
-        [op.POP,                  //                          stack:[ pos ]
-         op.POP_CURR_POS,         //   currPos = savedPos;    stack:[  ]
-         op.PUSH_FAILED],         //   result = peg_FAILED;   stack:[ peg_FAILED ]
-        /* eslint-enable @stylistic/indent */
+        [
+          op.POP,                 //                          stack:[ pos ]
+          op.POP_CURR_POS,        //   currPos = savedPos;    stack:[  ]
+          op.PUSH_FAILED,         //   result = peg_FAILED;   stack:[ peg_FAILED ]
+        ],
         [op.NIP]                  // }                        stack:[ [elem...] ]
       )
     );
@@ -529,11 +531,11 @@ module.exports = function(ast) {
               -expressionMatch,
               [op.IF_ERROR],          //   if (item === peg_FAILED) {
               // If element FAILED, rollback currPos to saved value.
-              /* eslint-disable @stylistic/indent -- Clarity */
-              [op.POP,                //                          stack:[ pos ]
-               op.POP_CURR_POS,       //     peg_currPos = pos;   stack:[  ]
-               op.PUSH_FAILED],       //     item = peg_FAILED;   stack:[ peg_FAILED ]
-              /* eslint-enable @stylistic/indent */
+              [
+                op.POP,               //                          stack:[ pos ]
+                op.POP_CURR_POS,      //     peg_currPos = pos;   stack:[  ]
+                op.PUSH_FAILED,       //     item = peg_FAILED;   stack:[ peg_FAILED ]
+              ],
               // Else, just drop saved currPos.
               [op.NIP]                //   }                      stack:[ item ]
             )

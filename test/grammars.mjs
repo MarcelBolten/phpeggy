@@ -145,6 +145,7 @@ if (!onlyGenerateParsers && runPhpOnly) {
   const minor = Number(match[2]);
 
   if (major < Number(minMajor)
+    /* eslint-disable-next-line @stylistic/list-style -- Clarity */
     || (major === Number(minMajor) && minor < Number(minMinor))
   ) {
     throw new Error(
@@ -285,7 +286,8 @@ grammarNames.forEach(grammarName => {
           peggyCliArgs.push(fixtureFilePath(grammarName + ".pegjs"));
           extraOptions["tests-only"].imports.forEach(importGrammarName => {
             peggyCliArgs.push(fixtureFilePath([
-              grammarName, importGrammarName,
+              grammarName,
+              importGrammarName,
             ]));
           });
         }
