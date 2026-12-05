@@ -11,4 +11,5 @@ return $config->setRules(array(
     'method_argument_space' => false,
     ))
     ->setFinder($finder)
+    ->setUnsupportedPhpVersionAllowed(true)
 ;

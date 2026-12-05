@@ -10,4 +10,5 @@ return $config->setRules(array(
     '@PHP8x1Migration' => true,
     ))
     ->setFinder($finder)
+    ->setUnsupportedPhpVersionAllowed(true)
 ;
