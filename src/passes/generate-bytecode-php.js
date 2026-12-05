@@ -147,16 +147,6 @@ const op = require("../opcodes");
  *        while(stack.top() !== FAILED) {
  *          interpret(ip + 2, ip + 2 + b);
  *        }
- * [43] LOOP_APPEND b
- *
- *        while(true) {
- *          interpret(ip + 2, ip + 2 + b);
- *          value = stack.pop();
- *          if (value === FAILED) {
- *            break;
- *          }
- *          stack.top().push(value);
- *        }
  *
  * Matching
  * --------
@@ -812,25 +802,13 @@ module.exports = function(ast) {
 
       return buildSequence(
         [op.PUSH_EMPTY_ARRAY],
-        // An expression that never matches still runs once to report its
-        // expectations, but there is nothing to loop over.
-        node.expression.match === NEVER_MATCH
-          ? buildSequence(expressionCode, [op.POP])
-          : buildLoop([op.LOOP_APPEND], expressionCode)
+        expressionCode,
+        buildAppendLoop(expressionCode),
+        [op.POP]
       );
     },
 
     one_or_more(node, context) {
-      // An expression that never matches still runs once to report its
-      // expectations, and its failure is the result.
-      if (node.expression.match === NEVER_MATCH) {
-        return generate(node.expression, {
-          sp: context.sp,
-          env: cloneEnv(context.env),
-          action: null,
-        });
-      }
-
       const expressionCode = generate(node.expression, {
         sp: context.sp + 1,
         env: cloneEnv(context.env),
@@ -839,15 +817,13 @@ module.exports = function(ast) {
 
       return buildSequence(
         [op.PUSH_EMPTY_ARRAY],
-        buildLoop([op.LOOP_APPEND], expressionCode),
+        expressionCode,
         buildCondition(
-          // The array is only empty when the first match failed, which is
-          // when the whole node fails, so the condition is the negated node
-          // match.
-          -(node.match || 0),
-          [op.IF_LT, 1],
-          buildSequence([op.POP], [op.PUSH_FAILED]),
-          []
+          // Condition depends on the expression match, not the node match
+          node.expression.match || 0,
+          [op.IF_NOT_ERROR],
+          buildSequence(buildAppendLoop(expressionCode), [op.POP]),
+          buildSequence([op.POP], [op.POP], [op.PUSH_FAILED])
         )
       );
     },
