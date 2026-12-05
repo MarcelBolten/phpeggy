@@ -69,10 +69,6 @@ function runPhp(args, stdin) {
   return result;
 }
 
-function isWin() {
-  return process.platform === "win32";
-}
-
 function runPeggyCli(args, stdin) {
   const peggyCli = path.join(
     __dirname,
@@ -273,13 +269,7 @@ grammarNames.forEach(grammarName => {
         }
 
         if (extraOptions.phpeggy) {
-          let jsonArg = JSON.stringify({ phpeggy: extraOptions.phpeggy });
-
-          // Escape double quotes for Windows as we use shell: true
-          // and hence the quotes are not escaped by default
-          if (isWin()) {
-            jsonArg = '"' + jsonArg.replace(/"/g, '\\"') + '"';
-          }
+          const jsonArg = JSON.stringify({ phpeggy: extraOptions.phpeggy });
 
           peggyCliArgs.push("--extra-options", jsonArg);
         }
