@@ -213,7 +213,10 @@ class Parser
     private string $peg_l2 = "\u{01F3C4}\u{200D}\u{2642}\u{FE0F}";
     private string $peg_c0 = "/^[a-z0-9]/i";
     private string $peg_c2 = "/^[\\p{Sc}]/u";
+    private string $peg_c4 = "/^[\\x{0101}]/u";
     private string $peg_c5 = "/^[|]/u";
+    private string $peg_c6 = "/^[ÿ-\\x{0100}]/u";
+    private string $peg_c7 = "/^[\\x{2E80}-\\x{2FD5}\\x{3400}-\\x{4DBF}\\x{4E00}-\\x{9FCC}]/u";
     private string $peg_c8 = "/^[\\x{01F469}\\x{01F468}]/u";
     private string $peg_c9 = "/^[\\x{2600}-\\x{27BF}\\x{01F300}-\\x{01F64F}\\x{01F680}-\\x{01F6FC}\\x{01F900}-\\x{01F9FF}\\x{01FA70}-\\x{01FAF8}]/u";
     private pegExpectation $peg_e0;
@@ -239,10 +242,10 @@ class Parser
         $this->peg_e1 = new pegExpectation("class", "['\\\"]", "['\"]", "false", "false");
         $this->peg_e2 = new pegExpectation("class", "[\\p{Sc}]", "[\p{Sc}]", "false", "true");
         $this->peg_e3 = new pegExpectation("class", "[~]", "[~]", "false", "false");
-        $this->peg_e4 = new pegExpectation("class", "[\\u{0101}]", "[\u{0101}]", "false", "false");
+        $this->peg_e4 = new pegExpectation("class", "[\\u{0101}]", "[\u{0101}]", "false", "true");
         $this->peg_e5 = new pegExpectation("class", "[|]", "[|]", "false", "true");
-        $this->peg_e6 = new pegExpectation("class", "[ÿ-\\u{0100}]", "[ÿ-\u{0100}]", "false", "false");
-        $this->peg_e7 = new pegExpectation("class", "[\\u{2E80}-\\u{2FD5}\\u{3400}-\\u{4DBF}\\u{4E00}-\\u{9FCC}]", "[\u{2E80}-\u{2FD5}\u{3400}-\u{4DBF}\u{4E00}-\u{9FCC}]", "false", "false");
+        $this->peg_e6 = new pegExpectation("class", "[ÿ-\\u{0100}]", "[ÿ-\u{0100}]", "false", "true");
+        $this->peg_e7 = new pegExpectation("class", "[\\u{2E80}-\\u{2FD5}\\u{3400}-\\u{4DBF}\\u{4E00}-\\u{9FCC}]", "[\u{2E80}-\u{2FD5}\u{3400}-\u{4DBF}\u{4E00}-\u{9FCC}]", "false", "true");
         $this->peg_e8 = new pegExpectation("class", "[\\u{01F469}\\u{01F468}]", "[\u{01F469}\u{01F468}]", "false", "true");
         $this->peg_e9 = new pegExpectation("literal", "\"\\u{200D}\\u{01F4BB}\"", "\u{200D}\u{01F4BB}", "false");
         $this->peg_e10 = new pegExpectation("literal", "\"\\u{01F3C4}\\u{200D}\\u{2640}\\u{FE0F}\"", "\u{01F3C4}\u{200D}\u{2640}\u{FE0F}", "false");
@@ -738,7 +741,7 @@ class Parser
     {
         $s0 = $this->peg_currPos;
         $s1 = $this->input_substr($this->peg_currPos, 1);
-        if ($s1 !== "" && (($peg_charCode = \mb_ord($s1, 'UTF-8')) === 257)) {
+        if (\preg_match($this->peg_c4, $s1)) {
             $this->peg_currPos++;
         } else {
             $s1 = $this->peg_FAILED;
@@ -780,7 +783,7 @@ class Parser
     {
         $s0 = $this->peg_currPos;
         $s1 = $this->input_substr($this->peg_currPos, 1);
-        if ($s1 !== "" && ((($peg_charCode = \mb_ord($s1, 'UTF-8')) >= 255 && $peg_charCode <= 256))) {
+        if (\preg_match($this->peg_c6, $s1)) {
             $this->peg_currPos++;
         } else {
             $s1 = $this->peg_FAILED;
@@ -801,7 +804,7 @@ class Parser
     {
         $s0 = $this->peg_currPos;
         $s1 = $this->input_substr($this->peg_currPos, 1);
-        if ($s1 !== "" && ((($peg_charCode = \mb_ord($s1, 'UTF-8')) >= 11904 && $peg_charCode <= 12245) || ($peg_charCode >= 13312 && $peg_charCode <= 19903) || ($peg_charCode >= 19968 && $peg_charCode <= 40908))) {
+        if (\preg_match($this->peg_c7, $s1)) {
             $this->peg_currPos++;
         } else {
             $s1 = $this->peg_FAILED;

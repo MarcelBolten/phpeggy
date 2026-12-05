@@ -86,25 +86,9 @@ function quotePhp(s) {
   return '"' + escapePhp(s) + '"';
 }
 
-// Classes with more parts than this keep using a RegExp, because a long
-// chain of charCodeAt comparisons is slower than the RegExp's lookup.
-const MAX_CHAR_CODE_CLASS_PARTS = 32;
-
-function canUseCharCodeClass(parts, { ignoreCase, unicode }) {
-  return !ignoreCase
-    && !unicode
-    && parts.length <= MAX_CHAR_CODE_CLASS_PARTS
-    && parts.every(part => (
-      Array.isArray(part)
-        ? part[0].length === 1 && part[1].length === 1
-        : typeof part === "string" && part.length === 1
-    ));
-}
-
 module.exports = {
   extractPhpCode,
   escapePhpRegexp,
   escapePhp,
   quotePhp,
-  canUseCharCodeClass,
 };
