@@ -4,7 +4,7 @@
 ARG COMPOSER_VERSION=2.10.3
 FROM composer:${COMPOSER_VERSION} AS composer-version-workaround
 
-FROM php:8.5-fpm-alpine3.24
+FROM php:8.6-fpm-alpine3.24
 
 ARG PHAN_VERSION=6.0.11
 ARG PHP_DOCUMENTOR_VERSION=v3.10.0
