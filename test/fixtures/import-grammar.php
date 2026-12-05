@@ -222,7 +222,11 @@ class Parser
     private string $peg_l4 = "buzz";
     private string $peg_l5 = "\u{01F41D}";
     private string $peg_l6 = "fizz";
+    private string $peg_c0 = "/^[^\\n]/";
     private string $peg_c1 = "/^[0-9a-f]/i";
+    private string $peg_c2 = "/^[0-9]/";
+    private string $peg_c3 = "/^[ \\t]/";
+    private string $peg_c4 = "/^[\\n\\r]/";
     private string $peg_c5 = "/^[\\x{01F37A}\\x{01F37B}]/u";
     private pegExpectation $peg_e0;
     private pegExpectation $peg_e1;
@@ -718,7 +722,48 @@ class Parser
         }
         if ($s2 !== $this->peg_FAILED) {
             $s3 = [];
-            while (true) {
+            $s4 = $this->peg_currPos;
+            $s5 = $this->peg_currPos;
+            $this->peg_silentFails++;
+            if ($this->input_substr($this->peg_currPos, 2) === $this->peg_l1) {
+                $s6 = $this->peg_l1;
+                $this->peg_currPos += 2;
+            } else {
+                $s6 = $this->peg_FAILED;
+                if ($this->peg_silentFails === 0) {
+                    $this->peg_fail($this->peg_e2);
+                }
+            }
+            $this->peg_silentFails--;
+            if ($s6 === $this->peg_FAILED) {
+                $s5 = null;
+            } else {
+                $this->peg_currPos = $s5;
+                $s5 = $this->peg_FAILED;
+            }
+            if ($s5 !== $this->peg_FAILED) {
+                if ($this->input_length > $this->peg_currPos) {
+                    $s6 = $this->input_substr($this->peg_currPos, 1);
+                    $this->peg_currPos++;
+                } else {
+                    $s6 = $this->peg_FAILED;
+                    if ($this->peg_silentFails === 0) {
+                        $this->peg_fail($this->peg_e3);
+                    }
+                }
+                if ($s6 !== $this->peg_FAILED) {
+                    $s5 = [$s5, $s6];
+                    $s4 = $s5;
+                } else {
+                    $this->peg_currPos = $s4;
+                    $s4 = $this->peg_FAILED;
+                }
+            } else {
+                $this->peg_currPos = $s4;
+                $s4 = $this->peg_FAILED;
+            }
+            while ($s4 !== $this->peg_FAILED) {
+                $s3[] = $s4;
                 $s4 = $this->peg_currPos;
                 $s5 = $this->peg_currPos;
                 $this->peg_silentFails++;
@@ -759,10 +804,6 @@ class Parser
                     $this->peg_currPos = $s4;
                     $s4 = $this->peg_FAILED;
                 }
-                if ($s4 === $this->peg_FAILED) {
-                    break;
-                }
-                $s3[] = $s4;
             }
             if ($this->input_substr($this->peg_currPos, 2) === $this->peg_l1) {
                 $s4 = $this->peg_l1;
@@ -812,22 +853,29 @@ class Parser
         }
         if ($s2 !== $this->peg_FAILED) {
             $s3 = [];
-            while (true) {
-                $s4 = $this->input_substr($this->peg_currPos, 1);
-                if ($s4 !== "" && !(($peg_charCode = \mb_ord($s4, 'UTF-8')) === 10)) {
-                    $this->peg_currPos++;
-                } else {
-                    $s4 = $this->peg_FAILED;
-                    if ($this->peg_silentFails === 0) {
-                        $this->peg_fail($this->peg_e6);
+            $s4 = $this->input_substr($this->peg_currPos, 1);
+            if (\preg_match($this->peg_c0, $s4)) {
+                $this->peg_currPos++;
+            } else {
+                $s4 = $this->peg_FAILED;
+                if ($this->peg_silentFails === 0) {
+                    $this->peg_fail($this->peg_e6);
+                }
+            }
+            if ($s4 !== $this->peg_FAILED) {
+                while ($s4 !== $this->peg_FAILED) {
+                    $s3[] = $s4;
+                    $s4 = $this->input_substr($this->peg_currPos, 1);
+                    if (\preg_match($this->peg_c0, $s4)) {
+                        $this->peg_currPos++;
+                    } else {
+                        $s4 = $this->peg_FAILED;
+                        if ($this->peg_silentFails === 0) {
+                            $this->peg_fail($this->peg_e6);
+                        }
                     }
                 }
-                if ($s4 === $this->peg_FAILED) {
-                    break;
-                }
-                $s3[] = $s4;
-            }
-            if (\count($s3) < 1) {
+            } else {
                 $s3 = $this->peg_FAILED;
             }
             if ($s3 !== $this->peg_FAILED) {
@@ -925,22 +973,29 @@ class Parser
         if ($s1 !== $this->peg_FAILED) {
             $s2 = $this->peg_currPos;
             $s3 = [];
-            while (true) {
-                $s4 = $this->input_substr($this->peg_currPos, 1);
-                if (\preg_match($this->peg_c1, $s4)) {
-                    $this->peg_currPos++;
-                } else {
-                    $s4 = $this->peg_FAILED;
-                    if ($this->peg_silentFails === 0) {
-                        $this->peg_fail($this->peg_e9);
+            $s4 = $this->input_substr($this->peg_currPos, 1);
+            if (\preg_match($this->peg_c1, $s4)) {
+                $this->peg_currPos++;
+            } else {
+                $s4 = $this->peg_FAILED;
+                if ($this->peg_silentFails === 0) {
+                    $this->peg_fail($this->peg_e9);
+                }
+            }
+            if ($s4 !== $this->peg_FAILED) {
+                while ($s4 !== $this->peg_FAILED) {
+                    $s3[] = $s4;
+                    $s4 = $this->input_substr($this->peg_currPos, 1);
+                    if (\preg_match($this->peg_c1, $s4)) {
+                        $this->peg_currPos++;
+                    } else {
+                        $s4 = $this->peg_FAILED;
+                        if ($this->peg_silentFails === 0) {
+                            $this->peg_fail($this->peg_e9);
+                        }
                     }
                 }
-                if ($s4 === $this->peg_FAILED) {
-                    break;
-                }
-                $s3[] = $s4;
-            }
-            if (\count($s3) < 1) {
+            } else {
                 $s3 = $this->peg_FAILED;
             }
             if ($s3 !== $this->peg_FAILED) {
@@ -978,22 +1033,29 @@ class Parser
             $s0 = $this->peg_currPos;
             $s1 = $this->peg_currPos;
             $s2 = [];
-            while (true) {
-                $s3 = $this->input_substr($this->peg_currPos, 1);
-                if ($s3 !== "" && ((($peg_charCode = \mb_ord($s3, 'UTF-8')) >= 48 && $peg_charCode <= 57))) {
-                    $this->peg_currPos++;
-                } else {
-                    $s3 = $this->peg_FAILED;
-                    if ($this->peg_silentFails === 0) {
-                        $this->peg_fail($this->peg_e10);
+            $s3 = $this->input_substr($this->peg_currPos, 1);
+            if (\preg_match($this->peg_c2, $s3)) {
+                $this->peg_currPos++;
+            } else {
+                $s3 = $this->peg_FAILED;
+                if ($this->peg_silentFails === 0) {
+                    $this->peg_fail($this->peg_e10);
+                }
+            }
+            if ($s3 !== $this->peg_FAILED) {
+                while ($s3 !== $this->peg_FAILED) {
+                    $s2[] = $s3;
+                    $s3 = $this->input_substr($this->peg_currPos, 1);
+                    if (\preg_match($this->peg_c2, $s3)) {
+                        $this->peg_currPos++;
+                    } else {
+                        $s3 = $this->peg_FAILED;
+                        if ($this->peg_silentFails === 0) {
+                            $this->peg_fail($this->peg_e10);
+                        }
                     }
                 }
-                if ($s3 === $this->peg_FAILED) {
-                    break;
-                }
-                $s2[] = $s3;
-            }
-            if (\count($s2) < 1) {
+            } else {
                 $s2 = $this->peg_FAILED;
             }
             if ($s2 !== $this->peg_FAILED) {
@@ -1040,9 +1102,19 @@ class Parser
         $this->peg_silentFails++;
         $s0 = $this->peg_currPos;
         $s1 = [];
-        while (true) {
+        $s2 = $this->input_substr($this->peg_currPos, 1);
+        if (\preg_match($this->peg_c3, $s2)) {
+            $this->peg_currPos++;
+        } else {
+            $s2 = $this->peg_FAILED;
+            if ($this->peg_silentFails === 0) {
+                $this->peg_fail($this->peg_e11);
+            }
+        }
+        while ($s2 !== $this->peg_FAILED) {
+            $s1[] = $s2;
             $s2 = $this->input_substr($this->peg_currPos, 1);
-            if ($s2 !== "" && (($peg_charCode = \mb_ord($s2, 'UTF-8')) === 32 || $peg_charCode === 9)) {
+            if (\preg_match($this->peg_c3, $s2)) {
                 $this->peg_currPos++;
             } else {
                 $s2 = $this->peg_FAILED;
@@ -1050,10 +1122,6 @@ class Parser
                     $this->peg_fail($this->peg_e11);
                 }
             }
-            if ($s2 === $this->peg_FAILED) {
-                break;
-            }
-            $s1[] = $s2;
         }
         $s0 = $this->input_substr($s0, $this->peg_currPos - $s0);
         $this->peg_silentFails--;
@@ -1065,22 +1133,29 @@ class Parser
     {
         $this->peg_silentFails++;
         $s0 = [];
-        while (true) {
-            $s1 = $this->input_substr($this->peg_currPos, 1);
-            if ($s1 !== "" && (($peg_charCode = \mb_ord($s1, 'UTF-8')) === 10 || $peg_charCode === 13)) {
-                $this->peg_currPos++;
-            } else {
-                $s1 = $this->peg_FAILED;
-                if ($this->peg_silentFails === 0) {
-                    $this->peg_fail($this->peg_e13);
+        $s1 = $this->input_substr($this->peg_currPos, 1);
+        if (\preg_match($this->peg_c4, $s1)) {
+            $this->peg_currPos++;
+        } else {
+            $s1 = $this->peg_FAILED;
+            if ($this->peg_silentFails === 0) {
+                $this->peg_fail($this->peg_e13);
+            }
+        }
+        if ($s1 !== $this->peg_FAILED) {
+            while ($s1 !== $this->peg_FAILED) {
+                $s0[] = $s1;
+                $s1 = $this->input_substr($this->peg_currPos, 1);
+                if (\preg_match($this->peg_c4, $s1)) {
+                    $this->peg_currPos++;
+                } else {
+                    $s1 = $this->peg_FAILED;
+                    if ($this->peg_silentFails === 0) {
+                        $this->peg_fail($this->peg_e13);
+                    }
                 }
             }
-            if ($s1 === $this->peg_FAILED) {
-                break;
-            }
-            $s0[] = $s1;
-        }
-        if (\count($s0) < 1) {
+        } else {
             $s0 = $this->peg_FAILED;
         }
         $this->peg_silentFails--;
@@ -1183,4 +1258,4 @@ class Parser
 
         return $s0;
     }
-};
+}

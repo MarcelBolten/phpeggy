@@ -209,6 +209,7 @@ class Parser
     private string $peg_l2 = "orbit";
     private string $peg_l3 = "maple";
     private string $peg_l4 = "prism";
+    private string $peg_c0 = "/^[ \\t\\n\\r]/";
     private pegExpectation $peg_e0;
     private pegExpectation $peg_e1;
     private pegExpectation $peg_e2;
@@ -717,25 +718,32 @@ class Parser
     private function peg_parse_ws(): mixed
     {
         $s0 = [];
-        while (true) {
-            $s1 = $this->input_substr($this->peg_currPos, 1);
-            if ($s1 !== "" && (($peg_charCode = \mb_ord($s1, 'UTF-8')) === 32 || $peg_charCode === 9 || $peg_charCode === 10 || $peg_charCode === 13)) {
-                $this->peg_currPos++;
-            } else {
-                $s1 = $this->peg_FAILED;
-                if ($this->peg_silentFails === 0) {
-                    $this->peg_fail($this->peg_e5);
+        $s1 = $this->input_substr($this->peg_currPos, 1);
+        if (\preg_match($this->peg_c0, $s1)) {
+            $this->peg_currPos++;
+        } else {
+            $s1 = $this->peg_FAILED;
+            if ($this->peg_silentFails === 0) {
+                $this->peg_fail($this->peg_e5);
+            }
+        }
+        if ($s1 !== $this->peg_FAILED) {
+            while ($s1 !== $this->peg_FAILED) {
+                $s0[] = $s1;
+                $s1 = $this->input_substr($this->peg_currPos, 1);
+                if (\preg_match($this->peg_c0, $s1)) {
+                    $this->peg_currPos++;
+                } else {
+                    $s1 = $this->peg_FAILED;
+                    if ($this->peg_silentFails === 0) {
+                        $this->peg_fail($this->peg_e5);
+                    }
                 }
             }
-            if ($s1 === $this->peg_FAILED) {
-                break;
-            }
-            $s0[] = $s1;
-        }
-        if (\count($s0) < 1) {
+        } else {
             $s0 = $this->peg_FAILED;
         }
 
         return $s0;
     }
-};
+}

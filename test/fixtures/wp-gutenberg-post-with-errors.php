@@ -212,6 +212,9 @@ class Parser
     private string $peg_l5 = "/";
     private string $peg_l6 = "{";
     private string $peg_l7 = "}";
+    private string $peg_c0 = "/^[-0-9A-Z_a-z]/";
+    private string $peg_c1 = "/^[a-zA-Z]/";
+    private string $peg_c2 = "/^[ \\t\\r\\n]/";
     private pegExpectation $peg_e0;
     private pegExpectation $peg_e1;
     private pegExpectation $peg_e2;
@@ -578,12 +581,10 @@ class Parser
     private function peg_parse_WP_Block_List(): mixed
     {
         $s0 = [];
-        while (true) {
-            $s1 = $this->peg_parse_WP_Block();
-            if ($s1 === $this->peg_FAILED) {
-                break;
-            }
+        $s1 = $this->peg_parse_WP_Block();
+        while ($s1 !== $this->peg_FAILED) {
             $s0[] = $s1;
+            $s1 = $this->peg_parse_WP_Block();
         }
 
         return $s0;
@@ -613,14 +614,13 @@ class Parser
         }
         if ($s1 !== $this->peg_FAILED) {
             $s2 = [];
-            while (true) {
-                $s3 = $this->peg_parse_WS();
-                if ($s3 === $this->peg_FAILED) {
-                    break;
+            $s3 = $this->peg_parse_WS();
+            if ($s3 !== $this->peg_FAILED) {
+                while ($s3 !== $this->peg_FAILED) {
+                    $s2[] = $s3;
+                    $s3 = $this->peg_parse_WS();
                 }
-                $s2[] = $s3;
-            }
-            if (\count($s2) < 1) {
+            } else {
                 $s2 = $this->peg_FAILED;
             }
             if ($s2 !== $this->peg_FAILED) {
@@ -637,14 +637,13 @@ class Parser
                     $s4 = $this->peg_parse_WP_Block_Name();
                     if ($s4 !== $this->peg_FAILED) {
                         $s5 = [];
-                        while (true) {
-                            $s6 = $this->peg_parse_WS();
-                            if ($s6 === $this->peg_FAILED) {
-                                break;
+                        $s6 = $this->peg_parse_WS();
+                        if ($s6 !== $this->peg_FAILED) {
+                            while ($s6 !== $this->peg_FAILED) {
+                                $s5[] = $s6;
+                                $s6 = $this->peg_parse_WS();
                             }
-                            $s5[] = $s6;
-                        }
-                        if (\count($s5) < 1) {
+                        } else {
                             $s5 = $this->peg_FAILED;
                         }
                         if ($s5 !== $this->peg_FAILED) {
@@ -652,14 +651,13 @@ class Parser
                             $s7 = $this->peg_parse_WP_Block_Attributes();
                             if ($s7 !== $this->peg_FAILED) {
                                 $s8 = [];
-                                while (true) {
-                                    $s9 = $this->peg_parse_WS();
-                                    if ($s9 === $this->peg_FAILED) {
-                                        break;
+                                $s9 = $this->peg_parse_WS();
+                                if ($s9 !== $this->peg_FAILED) {
+                                    while ($s9 !== $this->peg_FAILED) {
+                                        $s8[] = $s9;
+                                        $s9 = $this->peg_parse_WS();
                                     }
-                                    $s8[] = $s9;
-                                }
-                                if (\count($s8) < 1) {
+                                } else {
                                     $s8 = $this->peg_FAILED;
                                 }
                                 if ($s8 !== $this->peg_FAILED) {
@@ -721,7 +719,31 @@ class Parser
         $s1 = $this->peg_parse_WP_Block_Start();
         if ($s1 !== $this->peg_FAILED) {
             $s2 = [];
-            while (true) {
+            $s3 = $this->peg_currPos;
+            $s4 = $this->peg_currPos;
+            $this->peg_silentFails++;
+            $s5 = $this->peg_parse_WP_Block_End();
+            $this->peg_silentFails--;
+            if ($s5 === $this->peg_FAILED) {
+                $s4 = null;
+            } else {
+                $this->peg_currPos = $s4;
+                $s4 = $this->peg_FAILED;
+            }
+            if ($s4 !== $this->peg_FAILED) {
+                $s5 = $this->peg_parse_Any();
+                if ($s5 !== $this->peg_FAILED) {
+                    $s3 = $s5;
+                } else {
+                    $this->peg_currPos = $s3;
+                    $s3 = $this->peg_FAILED;
+                }
+            } else {
+                $this->peg_currPos = $s3;
+                $s3 = $this->peg_FAILED;
+            }
+            while ($s3 !== $this->peg_FAILED) {
+                $s2[] = $s3;
                 $s3 = $this->peg_currPos;
                 $s4 = $this->peg_currPos;
                 $this->peg_silentFails++;
@@ -745,10 +767,6 @@ class Parser
                     $this->peg_currPos = $s3;
                     $s3 = $this->peg_FAILED;
                 }
-                if ($s3 === $this->peg_FAILED) {
-                    break;
-                }
-                $s2[] = $s3;
             }
             $s3 = $this->peg_parse_WP_Block_End();
             if ($s3 !== $this->peg_FAILED) {
@@ -792,14 +810,13 @@ class Parser
         }
         if ($s1 !== $this->peg_FAILED) {
             $s2 = [];
-            while (true) {
-                $s3 = $this->peg_parse_WS();
-                if ($s3 === $this->peg_FAILED) {
-                    break;
+            $s3 = $this->peg_parse_WS();
+            if ($s3 !== $this->peg_FAILED) {
+                while ($s3 !== $this->peg_FAILED) {
+                    $s2[] = $s3;
+                    $s3 = $this->peg_parse_WS();
                 }
-                $s2[] = $s3;
-            }
-            if (\count($s2) < 1) {
+            } else {
                 $s2 = $this->peg_FAILED;
             }
             if ($s2 !== $this->peg_FAILED) {
@@ -816,14 +833,13 @@ class Parser
                     $s4 = $this->peg_parse_WP_Block_Name();
                     if ($s4 !== $this->peg_FAILED) {
                         $s5 = [];
-                        while (true) {
-                            $s6 = $this->peg_parse_WS();
-                            if ($s6 === $this->peg_FAILED) {
-                                break;
+                        $s6 = $this->peg_parse_WS();
+                        if ($s6 !== $this->peg_FAILED) {
+                            while ($s6 !== $this->peg_FAILED) {
+                                $s5[] = $s6;
+                                $s6 = $this->peg_parse_WS();
                             }
-                            $s5[] = $s6;
-                        }
-                        if (\count($s5) < 1) {
+                        } else {
                             $s5 = $this->peg_FAILED;
                         }
                         if ($s5 !== $this->peg_FAILED) {
@@ -831,14 +847,13 @@ class Parser
                             $s7 = $this->peg_parse_WP_Block_Attributes();
                             if ($s7 !== $this->peg_FAILED) {
                                 $s8 = [];
-                                while (true) {
-                                    $s9 = $this->peg_parse_WS();
-                                    if ($s9 === $this->peg_FAILED) {
-                                        break;
+                                $s9 = $this->peg_parse_WS();
+                                if ($s9 !== $this->peg_FAILED) {
+                                    while ($s9 !== $this->peg_FAILED) {
+                                        $s8[] = $s9;
+                                        $s9 = $this->peg_parse_WS();
                                     }
-                                    $s8[] = $s9;
-                                }
-                                if (\count($s8) < 1) {
+                                } else {
                                     $s8 = $this->peg_FAILED;
                                 }
                                 if ($s8 !== $this->peg_FAILED) {
@@ -908,14 +923,13 @@ class Parser
         }
         if ($s1 !== $this->peg_FAILED) {
             $s2 = [];
-            while (true) {
-                $s3 = $this->peg_parse_WS();
-                if ($s3 === $this->peg_FAILED) {
-                    break;
+            $s3 = $this->peg_parse_WS();
+            if ($s3 !== $this->peg_FAILED) {
+                while ($s3 !== $this->peg_FAILED) {
+                    $s2[] = $s3;
+                    $s3 = $this->peg_parse_WS();
                 }
-                $s2[] = $s3;
-            }
-            if (\count($s2) < 1) {
+            } else {
                 $s2 = $this->peg_FAILED;
             }
             if ($s2 !== $this->peg_FAILED) {
@@ -932,14 +946,13 @@ class Parser
                     $s4 = $this->peg_parse_WP_Block_Name();
                     if ($s4 !== $this->peg_FAILED) {
                         $s5 = [];
-                        while (true) {
-                            $s6 = $this->peg_parse_WS();
-                            if ($s6 === $this->peg_FAILED) {
-                                break;
+                        $s6 = $this->peg_parse_WS();
+                        if ($s6 !== $this->peg_FAILED) {
+                            while ($s6 !== $this->peg_FAILED) {
+                                $s5[] = $s6;
+                                $s6 = $this->peg_parse_WS();
                             }
-                            $s5[] = $s6;
-                        }
-                        if (\count($s5) < 1) {
+                        } else {
                             $s5 = $this->peg_FAILED;
                         }
                         if ($s5 !== $this->peg_FAILED) {
@@ -990,7 +1003,34 @@ class Parser
         $s2 = $this->peg_parse_ASCII_Letter();
         if ($s2 !== $this->peg_FAILED) {
             $s3 = [];
-            while (true) {
+            $s4 = $this->peg_parse_ASCII_AlphaNumeric();
+            if ($s4 === $this->peg_FAILED) {
+                $s4 = $this->peg_currPos;
+                if ($this->input_substr($this->peg_currPos, 1) === $this->peg_l5) {
+                    $s5 = $this->peg_l5;
+                    $this->peg_currPos++;
+                } else {
+                    $s5 = $this->peg_FAILED;
+                    if ($this->peg_silentFails === 0) {
+                        $this->peg_fail($this->peg_e5);
+                    }
+                }
+                if ($s5 !== $this->peg_FAILED) {
+                    $s6 = $this->peg_parse_ASCII_AlphaNumeric();
+                    if ($s6 !== $this->peg_FAILED) {
+                        $s5 = [$s5, $s6];
+                        $s4 = $s5;
+                    } else {
+                        $this->peg_currPos = $s4;
+                        $s4 = $this->peg_FAILED;
+                    }
+                } else {
+                    $this->peg_currPos = $s4;
+                    $s4 = $this->peg_FAILED;
+                }
+            }
+            while ($s4 !== $this->peg_FAILED) {
+                $s3[] = $s4;
                 $s4 = $this->peg_parse_ASCII_AlphaNumeric();
                 if ($s4 === $this->peg_FAILED) {
                     $s4 = $this->peg_currPos;
@@ -1017,10 +1057,6 @@ class Parser
                         $s4 = $this->peg_FAILED;
                     }
                 }
-                if ($s4 === $this->peg_FAILED) {
-                    break;
-                }
-                $s3[] = $s4;
             }
             $s2 = [$s2, $s3];
             $s1 = $s2;
@@ -1053,7 +1089,98 @@ class Parser
         }
         if ($s3 !== $this->peg_FAILED) {
             $s4 = [];
-            while (true) {
+            $s5 = $this->peg_currPos;
+            $s6 = $this->peg_currPos;
+            $this->peg_silentFails++;
+            $s7 = $this->peg_currPos;
+            if ($this->input_substr($this->peg_currPos, 1) === $this->peg_l7) {
+                $s8 = $this->peg_l7;
+                $this->peg_currPos++;
+            } else {
+                $s8 = $this->peg_FAILED;
+                if ($this->peg_silentFails === 0) {
+                    $this->peg_fail($this->peg_e7);
+                }
+            }
+            if ($s8 !== $this->peg_FAILED) {
+                $s9 = [];
+                $s10 = $this->peg_parse_WS();
+                if ($s10 !== $this->peg_FAILED) {
+                    while ($s10 !== $this->peg_FAILED) {
+                        $s9[] = $s10;
+                        $s10 = $this->peg_parse_WS();
+                    }
+                } else {
+                    $s9 = $this->peg_FAILED;
+                }
+                if ($s9 !== $this->peg_FAILED) {
+                    $s10 = "";
+                    if ($this->input_substr($this->peg_currPos, 1) === $this->peg_l5) {
+                        $s11 = $this->peg_l5;
+                        $this->peg_currPos++;
+                    } else {
+                        $s11 = $this->peg_FAILED;
+                        if ($this->peg_silentFails === 0) {
+                            $this->peg_fail($this->peg_e5);
+                        }
+                    }
+                    if ($s11 === $this->peg_FAILED) {
+                        $s11 = null;
+                    }
+                    if ($this->input_substr($this->peg_currPos, 3) === $this->peg_l3) {
+                        $s12 = $this->peg_l3;
+                        $this->peg_currPos += 3;
+                    } else {
+                        $s12 = $this->peg_FAILED;
+                        if ($this->peg_silentFails === 0) {
+                            $this->peg_fail($this->peg_e3);
+                        }
+                    }
+                    if ($s12 !== $this->peg_FAILED) {
+                        $s8 = [$s8, $s9, $s10, $s11, $s12];
+                        $s7 = $s8;
+                    } else {
+                        $this->peg_currPos = $s7;
+                        $s7 = $this->peg_FAILED;
+                    }
+                } else {
+                    $this->peg_currPos = $s7;
+                    $s7 = $this->peg_FAILED;
+                }
+            } else {
+                $this->peg_currPos = $s7;
+                $s7 = $this->peg_FAILED;
+            }
+            $this->peg_silentFails--;
+            if ($s7 === $this->peg_FAILED) {
+                $s6 = null;
+            } else {
+                $this->peg_currPos = $s6;
+                $s6 = $this->peg_FAILED;
+            }
+            if ($s6 !== $this->peg_FAILED) {
+                if ($this->input_length > $this->peg_currPos) {
+                    $s7 = $this->input_substr($this->peg_currPos, 1);
+                    $this->peg_currPos++;
+                } else {
+                    $s7 = $this->peg_FAILED;
+                    if ($this->peg_silentFails === 0) {
+                        $this->peg_fail($this->peg_e8);
+                    }
+                }
+                if ($s7 !== $this->peg_FAILED) {
+                    $s6 = [$s6, $s7];
+                    $s5 = $s6;
+                } else {
+                    $this->peg_currPos = $s5;
+                    $s5 = $this->peg_FAILED;
+                }
+            } else {
+                $this->peg_currPos = $s5;
+                $s5 = $this->peg_FAILED;
+            }
+            while ($s5 !== $this->peg_FAILED) {
+                $s4[] = $s5;
                 $s5 = $this->peg_currPos;
                 $s6 = $this->peg_currPos;
                 $this->peg_silentFails++;
@@ -1069,14 +1196,13 @@ class Parser
                 }
                 if ($s8 !== $this->peg_FAILED) {
                     $s9 = [];
-                    while (true) {
-                        $s10 = $this->peg_parse_WS();
-                        if ($s10 === $this->peg_FAILED) {
-                            break;
+                    $s10 = $this->peg_parse_WS();
+                    if ($s10 !== $this->peg_FAILED) {
+                        while ($s10 !== $this->peg_FAILED) {
+                            $s9[] = $s10;
+                            $s10 = $this->peg_parse_WS();
                         }
-                        $s9[] = $s10;
-                    }
-                    if (\count($s9) < 1) {
+                    } else {
                         $s9 = $this->peg_FAILED;
                     }
                     if ($s9 !== $this->peg_FAILED) {
@@ -1145,10 +1271,6 @@ class Parser
                     $this->peg_currPos = $s5;
                     $s5 = $this->peg_FAILED;
                 }
-                if ($s5 === $this->peg_FAILED) {
-                    break;
-                }
-                $s4[] = $s5;
             }
             if ($this->input_substr($this->peg_currPos, 1) === $this->peg_l7) {
                 $s5 = $this->peg_l7;
@@ -1187,7 +1309,7 @@ class Parser
     private function peg_parse_ASCII_AlphaNumeric(): mixed
     {
         $s0 = $this->input_substr($this->peg_currPos, 1);
-        if ($s0 !== "" && (($peg_charCode = \mb_ord($s0, 'UTF-8')) === 45 || ($peg_charCode >= 48 && $peg_charCode <= 57) || ($peg_charCode >= 65 && $peg_charCode <= 90) || $peg_charCode === 95 || ($peg_charCode >= 97 && $peg_charCode <= 122))) {
+        if (\preg_match($this->peg_c0, $s0)) {
             $this->peg_currPos++;
         } else {
             $s0 = $this->peg_FAILED;
@@ -1202,7 +1324,7 @@ class Parser
     private function peg_parse_ASCII_Letter(): mixed
     {
         $s0 = $this->input_substr($this->peg_currPos, 1);
-        if ($s0 !== "" && ((($peg_charCode = \mb_ord($s0, 'UTF-8')) >= 97 && $peg_charCode <= 122) || ($peg_charCode >= 65 && $peg_charCode <= 90))) {
+        if (\preg_match($this->peg_c1, $s0)) {
             $this->peg_currPos++;
         } else {
             $s0 = $this->peg_FAILED;
@@ -1217,7 +1339,7 @@ class Parser
     private function peg_parse_WS(): mixed
     {
         $s0 = $this->input_substr($this->peg_currPos, 1);
-        if ($s0 !== "" && (($peg_charCode = \mb_ord($s0, 'UTF-8')) === 32 || $peg_charCode === 9 || $peg_charCode === 13 || $peg_charCode === 10)) {
+        if (\preg_match($this->peg_c2, $s0)) {
             $this->peg_currPos++;
         } else {
             $s0 = $this->peg_FAILED;
@@ -1243,4 +1365,4 @@ class Parser
 
         return $s0;
     }
-};
+}
