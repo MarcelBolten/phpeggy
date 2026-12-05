@@ -745,7 +745,6 @@ module.exports = function(ast, options) {
   ].map(line => indent(8, line)));
 
   parts.push(...[
-  parts.push(...[
     "if (\\method_exists($this, 'initialize')) {",
     "    $this->initialize();",
     "}",
