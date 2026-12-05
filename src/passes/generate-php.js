@@ -52,7 +52,7 @@ module.exports = function(ast, options) {
     }
 
     const literals = ast.literals.map(
-      (l, i) => "private string $peg_l" + i + " = " + internalUtils.quotePhp(l) + ";"
+      (l, i) => `private string $peg_l${i} = ${internalUtils.quotePhp(l)};`
     );
 
     const classes = ast.classes.map(
@@ -60,7 +60,7 @@ module.exports = function(ast, options) {
     );
 
     const expectations = ast.expectations.map(
-      (e, i) => "private pegExpectation $peg_e" + i + ";"
+      (_e, i) => `private pegExpectation $peg_e${i};`
     );
 
     return [
@@ -117,7 +117,7 @@ module.exports = function(ast, options) {
     }
 
     const expectations = ast.expectations.map(
-      (e, i) => "$this->peg_e" + i + " = " + buildExpectation(e) + ";"
+      (e, i) => `$this->peg_e${i} = ${buildExpectation(e)};`
     );
 
     return [
@@ -248,12 +248,15 @@ module.exports = function(ast, options) {
           and avoid extracting the sub string twice.
       */
       function compileInputChunkCondition(
-        condFn, argCount, inputChunkLength
+        condFn,
+        argCount,
+        inputChunkLength
       ) {
         const baseLength = argCount + 3;
         let inputChunk = inputSubstr("$this->peg_currPos", inputChunkLength);
         let thenFn = null;
         if (bc[ip + baseLength] === op.ACCEPT_N
+            /* eslint-disable-next-line @stylistic/list-style -- Clarity */
             && bc[ip + baseLength + 1] === inputChunkLength
         ) {
           // Push the assignment to the next available variable.
@@ -443,10 +446,13 @@ module.exports = function(ast, options) {
 
           case op.MATCH_STRING_IC: {     // MATCH_STRING_IC s, a, f, ...
             const litNum = bc[ip + 1];
+            const inputChunkLength = bc[ip + 4] === op.ACCEPT_N
+              ? bc[ip + 5]
+              : countCodePoints(ast.literals[litNum]);
             compileInputChunkCondition(
               inputChunk => `\\mb_strtolower(${inputChunk}, "UTF-8") === ${l(litNum)}`,
               1,
-              countCodePoints(ast.literals[litNum])
+              inputChunkLength
             );
             break;
           }
@@ -646,9 +652,11 @@ module.exports = function(ast, options) {
 
   parts.push(...[
     ...options.cache
-      ? ["/** @var pegCacheItem[] */",
+      ? [
+          "/** @var pegCacheItem[] */",
           "public array $peg_cache = [];",
-          ""]
+          "",
+        ]
       : [],
 
     "private int $peg_currPos = 0;",
@@ -737,7 +745,8 @@ module.exports = function(ast, options) {
   ].map(line => indent(8, line)));
 
   parts.push(...[
-    "if (method_exists($this, 'initialize')) {",
+  parts.push(...[
+    "if (\\method_exists($this, 'initialize')) {",
     "    $this->initialize();",
     "}",
     "",
@@ -805,7 +814,7 @@ module.exports = function(ast, options) {
   parts.pop();
 
   parts.push(
-    "};",
+    "}",
     ""
   );
 

@@ -1,7 +1,7 @@
 import { describe, it } from "mocha";
 import { Buffer } from "node:buffer";
-import cp  from "child_process";
-import { expect }  from  "chai";
+import cp from "child_process";
+import { expect } from "chai";
 import { fileURLToPath } from "url";
 import fs from "fs";
 import path from "path";
@@ -145,6 +145,7 @@ if (!onlyGenerateParsers && runPhpOnly) {
   const minor = Number(match[2]);
 
   if (major < Number(minMajor)
+    /* eslint-disable-next-line @stylistic/list-style -- Clarity */
     || (major === Number(minMajor) && minor < Number(minMinor))
   ) {
     throw new Error(
@@ -277,7 +278,7 @@ grammarNames.forEach(grammarName => {
             jsonArg = '"' + jsonArg.replace(/"/g, '\\"') + '"';
           }
 
-          peggyCliArgs.push("--extra-options", `${jsonArg}`);
+          peggyCliArgs.push("--extra-options", jsonArg);
         }
 
         if (extraOptions["tests-only"]) {
@@ -285,7 +286,8 @@ grammarNames.forEach(grammarName => {
           peggyCliArgs.push(fixtureFilePath(grammarName + ".pegjs"));
           extraOptions["tests-only"].imports.forEach(importGrammarName => {
             peggyCliArgs.push(fixtureFilePath([
-              grammarName, importGrammarName,
+              grammarName,
+              importGrammarName,
             ]));
           });
         }
@@ -344,8 +346,8 @@ grammarNames.forEach(grammarName => {
 
           try {
             outputActual = JSON.parse(result.stdout);
-          } catch (_error) {
-            throw new Error("JSON.parse failed: " + result.stdout);
+          } catch (error) {
+            throw new Error("JSON.parse failed: " + result.stdout, { cause: error });
           }
 
           const outputExpectedPath = fixtureFilePath([

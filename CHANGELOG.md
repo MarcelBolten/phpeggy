@@ -3,6 +3,20 @@ Change Log
 
 This file documents all notable changes to PHPeggy.
 
+Unreleased
+----------
+
+Released: TBD
+
+### Bug fixes
+
+- Fixed case-insensitive string literals whose lower case has a different
+  length than the original (for example `"İ"i`, where U+0130 is one code unit
+  but lower-cases to two). The generated parser now reads and consumes the
+  original code units instead of the lower-cased length, so the match no
+  longer fails.
+  ported from [peggy#662](https://github.com/peggyjs/peggy/pull/662)
+
 3.0.0
 -----
 
@@ -25,7 +39,7 @@ Released: 2025-06-11
   compare to https://github.com/peggyjs/peggy/pull/454
 
 3.0.0-alpha
------
+-----------
 
 Released: 2025-06-06
 

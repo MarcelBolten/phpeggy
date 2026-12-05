@@ -4,19 +4,19 @@
   "description": "PHP target for Peggy parser generator",
   "main": "src/phpeggy.js",
   "peerDependencies": {
-    "peggy": "^5.0.3"
+    "peggy": "^5.1.1"
   },
   "devDependencies": {
-    "@peggyjs/eslint-config": "^6.0.0",
-    "@types/chai": "^5.2.0",
-    "@types/node": "^24.0.0",
-    "chai": "^5.2.0",
-    "eslint": "^9.28.0",
-    "eslint-plugin-mocha": "11.1.0",
-    "mocha": "^11.6.0",
-    "peggy": "^5.0.3",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.34.0"
+    "@peggyjs/eslint-config": "^6.0.19",
+    "@types/chai": "^5.2.3",
+    "@types/node": "^26.6.11",
+    "chai": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-mocha": "12.0.2",
+    "mocha": "^12.0.3",
+    "peggy": "^5.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   },
   "scripts": {
     "build:fixtures": "rm -f test/fixtures/*.php && GENERATE_MISSING_FIXTURES=y npm test",
@@ -24,8 +24,8 @@
     "lint": "eslint .",
     "php:all": "npm run php:csfix && npm run php:static && npm run php:test",
     "php:all-manual": "npm run php:csfix-manual && npm run php:static-manual && npm run php:test",
-    "php:csfix": "PHP_CS_FIXER_IGNORE_ENV=1 ./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php -v --dry-run --diff --using-cache=no",
-    "php:csfix-manual": "PHP_CS_FIXER_IGNORE_ENV=1 ./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.manual.php -v --dry-run --diff --using-cache=no",
+    "php:csfix": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php -v --dry-run --diff --using-cache=no",
+    "php:csfix-manual": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.manual.php -v --dry-run --diff --using-cache=no",
     "php:lint": "npm run php:csfix && npm run php:static",
     "php:lint-manual": "npm run php:csfix-manual && npm run php:static-manual",
     "php:static": "for f in test/fixtures/*.php; do echo \"\nProcessing $f ...\nPHPStan:\"; ./vendor/bin/phpstan analyse -c phpstan.neon --no-progress $f; echo \"Psalm:\" ; ./vendor/bin/psalm $f; done",
@@ -55,8 +55,8 @@
   "bugs": {
     "url": "https://github.com/marcelbolten/phpeggy/issues"
   },
-  "packageManager": "pnpm@10.11.0+sha512.6540583f41cc5f628eb3d9773ecee802f4f9ef9923cc45b69890fb47991d4b092964694ec3a4f738a420c918a333062c8b925d312f42e4f0c263eb603551f977",
+  "packageManager": "pnpm@12.15.0+sha512.b3951d6d6ff4a9f13dc7cf56cd28d2b8eb37dbcc9c68e52e1e1191873ea9f82a017287ab50baadc5ccc494f036c67c0e47eb13608c2fa36f47711b61ea128e61",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }
