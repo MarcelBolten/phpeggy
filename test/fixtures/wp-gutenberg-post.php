@@ -313,9 +313,6 @@ class Parser
         $this->input_length = \count($this->input);
         $this->peg_source = $this->options["grammarSource"] ?? "";
 
-        $old_regex_encoding = (string) \mb_regex_encoding();
-        \mb_regex_encoding("UTF-8");
-
         if (\method_exists($this, 'initialize')) {
             $this->initialize();
         }
@@ -332,8 +329,6 @@ class Parser
 
         /* @var mixed $peg_result */
         $peg_result = \call_user_func($peg_startRuleFunction);
-
-        \mb_regex_encoding($old_regex_encoding);
 
         if ($peg_result !== $this->peg_FAILED && $this->peg_currPos === $this->input_length) {
             $this->peg_cleanup_state();
