@@ -48,7 +48,7 @@ jobs:
 
     strategy:
       matrix:
-        php-version: [8.1, 8.2, 8.3, 8.4, 8.5]
+        php-version: [8.1, 8.2, 8.3, 8.4, 8.5, 8.6]
         os: [ubuntu-latest]
 
     runs-on: ${{ matrix.os }}
@@ -80,9 +80,11 @@ jobs:
         run: "composer install --no-interaction --no-progress"
 
       - name: "Check coding standards"
+        if: matrix.php-version == '8.6' && matrix.os == 'ubuntu-latest'
         run: npm run php:csfix
 
       - name: "Static analysis"
+        if: matrix.php-version == '8.6' && matrix.os == 'ubuntu-latest'
         run: npm run php:static
 
       - name: "Test Parsers"
