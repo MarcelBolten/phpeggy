@@ -74,18 +74,21 @@ function isWin() {
 }
 
 function runPeggyCli(args, stdin) {
-  args.unshift("peggy");
+  const peggyCli = path.join(
+    __dirname,
+    "..",
+    "node_modules",
+    "peggy",
+    "bin",
+    "peggy.js"
+  );
   args.push("--verbose");
-  const npx = "npx" + (isWin() ? ".cmd" : "");
   // Uncomment next line to debug the CLI command
-  // console.log("cli command: npx " + args.join(" "));
-  const result = cp.spawnSync(npx, args, {
+  // console.log("cli command: " + process.execPath + " " + [peggyCli, ...args].join(" "));
+  const result = cp.spawnSync(process.execPath, [peggyCli, ...args], {
     input: stdin || null,
     encoding: "utf8",
-    shell: isWin(),
-    env: {
-      PATH: process.env.PATH,
-    },
+    env: process.env,
   });
 
   if (result.error) {
