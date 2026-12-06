@@ -18,8 +18,10 @@ vendor/
 .php-cs-fixer.dist.php
 composer.json
 composer.lock
+CONTRIBUTING.md
 docker-compose.yml
-eslint.config.js
+eslint.config.mjs
 phpstan.neon
 pnpm-lock.yaml
+pnpm-workspace.yaml
 psalm.xml
