@@ -3,10 +3,10 @@ Change Log
 
 This file documents all notable changes to PHPeggy.
 
-Unreleased
-----------
+3.0.1
+-----
 
-Released: TBD
+Released: 2026-12-05
 
 ### Bug fixes
 
