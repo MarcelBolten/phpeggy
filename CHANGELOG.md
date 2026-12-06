@@ -10,6 +10,7 @@ Released: TBD
 
 ### Bug fixes
 
+- Remove unused `mb_regex_encoding()` calls [#15](https://github.com/MarcelBolten/phpeggy/pull/15)
 - Fixed case-insensitive string literals whose lower case has a different
   length than the original (for example `"İ"i`, where U+0130 is one code unit
   but lower-cases to two). The generated parser now reads and consumes the
